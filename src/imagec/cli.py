@@ -8,7 +8,14 @@ from typing import Optional
 
 import click
 
-from . import __version__
+try:
+    from . import __version__
+except ImportError:
+    # Handle case when running directly (not as installed package)
+    try:
+        from _version import version as __version__
+    except ImportError:
+        __version__ = "development"
 
 
 def setup_logging(verbose: bool = False) -> None:

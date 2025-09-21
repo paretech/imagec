@@ -35,6 +35,7 @@ dev = [
 
 [project.scripts]
 imagec = "imagec.cli:main"
+ic = "imagec.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
