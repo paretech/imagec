@@ -32,7 +32,15 @@ imagec --verbose
 ### Running Tests
 
 ```bash
-pytest
+# Run all tests
+python -m unittest discover -s tests -p "test_*.py" -v
+
+# Run tests with coverage
+coverage run -m unittest discover -s tests -p "test_*.py" -v
+coverage report
+
+# Run a specific test file
+python -m unittest tests.test_products -v
 ```
 
 ### Code Formatting

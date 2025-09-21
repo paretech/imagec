@@ -24,10 +24,14 @@ pip install -e .
 ### Testing
 ```bash
 # Run all tests
-pytest
+python -m unittest discover -s tests -p "test_*.py" -v
 
 # Run tests with coverage
-pytest --cov=imagec --cov-report=term-missing
+coverage run -m unittest discover -s tests -p "test_*.py" -v
+coverage report
+
+# Generate coverage HTML report
+coverage html
 ```
 
 ### Code Quality
@@ -62,11 +66,13 @@ imagec --verbose
 - **products.py**: Core business logic module (currently minimal)
 - **logging_config.py**: Utilities for JSON-based logging configuration
 - **logging.json**: JSON logging configuration file
-- **tests/**: Test package using pytest
+- **tests/**: Test package using unittest
 
 ### Key Patterns
 - Uses setuptools-scm for automatic version management from git tags
 - JSON-based logging configuration for flexibility
 - Click for CLI with proper option handling
 - Source layout (src/) for better packaging practices
+- Built-in unittest framework instead of pytest
+- Coverage.py for test coverage reporting
 - Development dependencies separated in pyproject.toml
